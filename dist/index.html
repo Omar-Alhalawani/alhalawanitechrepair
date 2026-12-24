@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Omar Alhalawani repairs phones, tablets, computers and other electronics in Ottawa. Explore repair options and prepare a quote request.">
+<title>Alhalawani Tech Solutions · Device Repair in Ottawa</title>
+<link rel="preload" as="font" type="font/ttf" href="assets/DMSans_700Bold.ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap topbar">
+  <a class="brand" href="#top" aria-label="Alhalawani Tech Solutions home"><img src="assets/ats-logo.webp" alt=""></a>
+  <nav aria-label="Main" id="menu"><a href="#repairs">Repairs</a><a href="#process">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <button class="pill black" data-start>Plan a repair</button>
+  <button class="hamburger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ </div>
+</header>
+<main id="main">
+ <section class="intro" aria-labelledby="heading">
+  <div class="wrap stage">
+   <div class="copy">
+    <p class="overline">Alhalawani Tech Solutions</p>
+    <h1 id="heading">Device repair<br>in Ottawa<span>.</span></h1>
+    <p class="lead">Cracked screen? Laptop won’t start? Tell me what happened and I’ll help you decide if it’s worth fixing.</p>
+    <div class="actions"><button class="pill amber" data-start>Start a repair</button><a class="pill secondary" href="#repairs">View services</a></div>
+    <p class="note"><i class="clock" aria-hidden="true"></i>By appointment</p>
+   </div>
+   <div class="scene" role="group" aria-label="Select a phone component for a repair">
+     <div class="shadow"></div>
+     <img class="hero" src="assets/hero.webp" width="1680" height="1540" alt="Exploded view of a phone with its display lifted above the circuit board and metal frame" fetchpriority="high">
+     <button class="spot screen" data-part="Screen damage" aria-label="Start a phone screen repair"><i></i><span>Display</span></button>
+     <button class="spot cam" data-part="Camera" aria-label="Start a phone camera repair"><i></i><span>Camera</span></button>
+     <button class="spot usb" data-part="Charging port" aria-label="Start a phone charging port repair"><i></i><span>Charging port</span></button>
+   </div>
+  </div>
+ </section>
+ <section id="repairs" class="wrap repairs">
+   <h2>What needs fixing?</h2>
+   <div class="devices">
+    <button data-kind="Phone"><span>Phones</span><i></i><img src="assets/phones.webp" alt="" width="680" height="484"></button>
+    <button data-kind="Laptop or desktop"><span>Computers</span><i></i><img src="assets/laptops.webp" alt="" width="680" height="484"></button>
+    <button data-kind="Tablet"><span>Tablets</span><i></i><img src="assets/tablets.webp" alt="" width="680" height="484"></button>
+    <button data-kind="Other electronics"><span>Other electronics</span><i></i><img src="assets/electronics.webp" alt="" width="680" height="484"></button>
+   </div>
+ </section>
+ <section id="process" class="strip">
+  <div class="wrap process">
+   <h2>How it works</h2>
+   <div><h3>Describe the issue</h3><p>Start with the model and symptoms. If you’ve tried a fix already, tell me what changed.</p></div>
+   <div><h3>Review the quote</h3><p>I’ll explain what needs checking, which parts may be needed and what the work would cost.</p></div>
+   <div><h3>Arrange the repair</h3><p>Once you approve the work, we’ll agree on a time for drop-off and collection in Ottawa.</p></div>
+  </div>
+ </section>
+ <div class="wrap information">
+   <section id="about">
+     <p class="overline">About ATS</p>
+     <h2>Hi, I’m Omar.</h2>
+     <p>I started Alhalawani Tech Solutions in 2022. Most of my customers in Ottawa have found me through word of mouth.</p>
+     <p>I study Computer Systems Engineering at Carleton and previously worked at uBreakiFix. When you contact ATS, you’re talking directly to the person who’ll open up your device.</p>
+     <button class="pill black" data-start>Start a repair</button>
+   </section>
+   <section id="faq">
+    <h2>Common questions</h2>
+    <details><summary>How much will my repair cost?</summary><p>The model, the fault and the quality of the replacement part affect the price. If I need to see the device first, I’ll explain any diagnostic cost before you commit.</p></details>
+    <details><summary>How long will it take?</summary><p>It depends on the fault and whether a part needs to be ordered. I’ll give you a time estimate when we discuss your repair.</p></details>
+    <details><summary>Where can I drop off my device?</summary><p>I work by appointment in Ottawa. We’ll confirm the handoff details together before you travel.</p></details>
+    <details><summary>Do you work on other electronics?</summary><p>Yes, on a case-by-case basis. Choose “Other electronics” and include the model number so I can assess parts and repair options.</p></details>
+    <details><summary>What should I do before drop-off?</summary><p>Back up your data if you can. Leave passwords and PINs out of the request. If testing needs access, we’ll discuss it together.</p></details>
+   </section>
+ </div>
+</main>
+<footer><div class="wrap foot">
+ <a class="brand" href="#top" aria-label="Return to top"><img src="assets/ats-logo.webp" alt=""></a>
+ <span>Alhalawani Tech Solutions</span><span>Ottawa, Ontario</span><a href="#top">Back to top</a>
+</div></footer>
+<dialog id="quote" aria-labelledby="dialog-title">
+ <div class="dialog-shell">
+  <div class="dialog-head"><h2 id="dialog-title">Repair enquiry</h2><button class="close" aria-label="Close" type="button"></button></div>
+  <form id="repair-form">
+   <label for="device">Device</label><select id="device" required><option value="">Select a device</option><option>Phone</option><option>Laptop or desktop</option><option>Tablet</option><option>Other electronics</option></select>
+   <fieldset hidden id="choices"><legend>What’s going on?</legend><div id="issues"></div></fieldset>
+   <label for="model">Brand and model</label><input required id="model" maxlength="100" placeholder="e.g. iPhone 13" autocomplete="off">
+   <label for="details">What happened? <span id="optional"></span></label><textarea id="details" rows="3" required maxlength="1200" placeholder="Include any damage, symptoms or error messages."></textarea>
+   <p class="privacy">Leave out passwords, PINs and personal files.</p>
+   <button class="pill amber wide">Review request</button>
+   <p class="preview">This prepares a message. Nothing is sent automatically.</p>
+  </form>
+  <section id="review" hidden>
+   <p>Copy the request into your conversation with Omar or save it for later. It hasn’t been sent yet.</p>
+   <div id="summary"></div>
+   <button class="pill amber wide" id="copy">Copy request</button>
+   <div class="actions"><button id="edit">Edit details</button><button id="download">Download text</button></div>
+   <p id="result" role="status"></p>
+  </section>
+ </div>
+</dialog>
+</body>
+</html>
